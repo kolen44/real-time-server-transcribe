@@ -1,0 +1,8 @@
+openai-whisper
+sounddevice
+numpy
+torch
+flask
+flask-cors
+requests
+websockets

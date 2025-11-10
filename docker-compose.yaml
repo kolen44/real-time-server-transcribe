@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:latest-cuda
+    container_name: speaches
+    restart: unless-stopped
+
+    # Пробрасываем порт API
+    ports:
+      - "8000:8000"
+
+    # Подключаем GPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+
+    # Кэш моделей Hugging Face (чтобы не скачивались заново)
+    volumes:
+      - hf-hub-cache:/home/ubuntu/.cache/huggingface/hub
+
+    # Настройки модели (здесь указываем нужную)
+    environment:
+      - WHISPER_MODEL=Systran/faster-whisper-small
+      - LOG_LEVEL=info
+
+volumes:
+  hf-hub-cache:
